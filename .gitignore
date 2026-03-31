@@ -1,0 +1,48 @@
+# === SECRETS & SENSITIVE ===
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+auth.json
+auth.lock
+service_account.json
+config.yaml  # Contains personal settings, copy to config.yaml.example instead
+
+# === DATABASES & STATE ===
+*.db
+*.db-*
+state.db*
+memories/
+sessions/
+*.sqlite
+*.sqlite3
+
+# === CACHE & TEMP ===
+audio_cache/
+browser_screenshots/
+document_cache/
+image_cache/
+models_dev_cache.json
+.skills_prompt_snapshot.json
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+node_modules/
+
+# === LOGS ===
+logs/
+*.log
+
+# === LOCAL DEV ===
+.mypy_cache/
+.pytest_cache/
+.coverage
+.venv/
+venv/
+
+# === PERSONAL MEMORY (private) ===
+memory/
+memories/
+*.personal.md

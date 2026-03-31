@@ -1,0 +1,99 @@
+# Job Discovery Tracker Configuration
+# Customize for your April 2026 job hunt
+
+target:
+  company_size: "10-80"  # Your sweet spot
+  stages:
+    - seed
+    - series_a
+    - series_b
+  remote: true
+  location: any  # or: ["US", "Remote"]
+
+roles:
+  include:
+    - ai engineer
+    - ml engineer
+    - backend engineer
+    - infrastructure engineer
+    - platform engineer
+    - quantitative developer
+    - founding engineer
+    - software engineer ai/ml
+  exclude:
+    - senior staff
+    - staff engineer
+    - principal
+    - "5+ years"
+    - "7+ years"
+    - "10+ years"
+
+sources:
+  y_combinator:
+    enabled: true
+    batches:
+      - w24
+      - s24
+      - w25
+      - s25
+  
+  wellfound:
+    enabled: true
+    min_equity: 0.05
+  
+  company_pages:
+    enabled: true
+    urls:
+      # AI Infrastructure / Tooling
+      - https://jobs.lever.co/anthropic
+      - https://boards.greenhouse.io/cursor
+      - https://jobs.ashbyhq.com/modal
+      - https://jobs.lever.co/daytona
+      - https://jobs.lever.co/sweep
+      - https://boards.greenhouse.io/inngest
+      - https://jobs.ashbyhq.com/langchain
+      - https://jobs.lever.co/chroma
+      - https://jobs.ashbyhq.com/pinecone
+      
+      # YC Companies (AI/Infra)
+      - https://jobs.lever.co/cerebras
+      - https://boards.greenhouse.io/sierra
+      
+      # Fintech / Quant
+      - https://boards.greenhouse.io/janestreet
+      - https://boards.greenhouse.io/citadel
+      - https://jobs.lever.co/retool
+      - https://jobs.ashbyhq.com/mercury
+      - https://boards.greenhouse.io/stripe
+      
+      # Dev Tools / Infra
+      - https://boards.greenhouse.io/vercel
+      - https://jobs.lever.co/flyio
+      - https://jobs.ashbyhq.com/replicate
+      - https://boards.greenhouse.io/supabase
+
+# Scoring criteria
+scoring:
+  ai_infra: 3
+  developer_tools: 2
+  small_team: 2
+  yc_backed: 1
+  fintech: 1
+  quant: 1
+  crypto_neutral: 0
+  web3_only: -2
+
+notifications:
+  platform: telegram
+  frequency: weekly  # daily, weekly, on_demand
+  day: sunday
+  time: "18:00"
+  min_score: 6  # Only notify for score >= 6
+  max_per_digest: 10
+
+# Filters
+filters:
+  require_salary_range: false
+  require_equity_mentioned: false
+  exclude_contract: true
+  exclude_internship: true
